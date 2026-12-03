@@ -6,6 +6,18 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
+## [0.1.27] - 2026-12-03
+
+### Changed
+- `TransformProcessData.to_naive_datetime` — missing, unparseable, or
+  out-of-range fonte dates use ``INVALID_DATETIME_SENTINEL``
+  (``1900-01-01``). Logs a warning with the raw value
+- `TransformPartyRole.ROLE_MAPPING_DEFAULT` — ``alienante``,
+  ``noticiado``, and ``sentenciado`` map to passive ``party``
+
+### Removed
+- Stray ``src/escavador_api/transform/Untitled`` file
+
 ## [0.1.26] - 2026-11-20
 
 ### Added

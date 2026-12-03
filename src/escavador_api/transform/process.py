@@ -1,5 +1,7 @@
 """Transform Escavador process payloads into tabular data."""
 import pandas as pd
+from loguru import logger
+from pandas.errors import OutOfBoundsDatetime
 
 # Local imports
 from escavador_api.utils.process import validate_process_number
@@ -53,6 +55,9 @@ class TransformProcessData:
     SUMMARY_COLUMNS = [
         'last_check_date', 'last_process_update_date', 'class_name', ]
     """Columns of the one-row source summary."""
+
+    INVALID_DATETIME_SENTINEL = pd.Timestamp('1900-01-01')
+    """Placeholder when a fonte date is missing or not parseable."""
 
     @classmethod
     def process_list(cls, process_list: list[dict]) -> dict:
@@ -354,7 +359,8 @@ class TransformProcessData:
         Returns:
             dict:
                 Naive timestamps for the check, start, and last
-                movement, plus update and involved counts.
+                movement, plus update and involved counts. Bad or
+                missing dates use ``INVALID_DATETIME_SENTINEL``.
         """
         data_ultima_verificacao = source_data.get('data_ultima_verificacao')
         data_inicio = source_data.get('data_inicio')
@@ -384,9 +390,27 @@ class TransformProcessData:
 
         Returns:
             pd.Timestamp:
-                Timezone-unaware timestamp, or ``NaT`` when missing.
+                Timezone-unaware timestamp, or
+                ``INVALID_DATETIME_SENTINEL`` when missing,
+                unparseable, or outside pandas nanosecond range.
         """
-        parsed = pd.to_datetime(value)
+        sentinel = cls.INVALID_DATETIME_SENTINEL
+        if value is None:
+            return sentinel
+        if isinstance(value, str) and not value.strip():
+            return sentinel
+        try:
+            parsed = pd.to_datetime(value, errors='coerce')
+        except OutOfBoundsDatetime:
+            logger.warning(
+                "Date out of pandas range; using sentinel. value={value}",
+                value=value)
+            return sentinel
+        if pd.isna(parsed):
+            logger.warning(
+                "Could not parse date; using sentinel. value={value}",
+                value=value)
+            return sentinel
         if getattr(parsed, "tzinfo", None) is None:
             return parsed
         return parsed.tz_localize(None)

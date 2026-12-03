@@ -264,6 +264,11 @@ class TransformPartyRole:
             key="relatante",
             normalized_role="party",
             normalized_polarity="active"),
+        PartyRole(
+            key="alienante",
+            normalized_role="party",
+            normalized_polarity="active"),
+
         # ----------------------------------------------------
         # Passive Parties (Defendants, Respondents, Targets)
         # ----------------------------------------------------
@@ -328,6 +333,10 @@ class TransformPartyRole:
             normalized_role="party",
             normalized_polarity="passive"),
         PartyRole(
+            key="noticiado",
+            normalized_role="party",
+            normalized_polarity="passive"),
+        PartyRole(
             key="rogado",
             normalized_role="party",
             normalized_polarity="passive"),
@@ -365,6 +374,10 @@ class TransformPartyRole:
             normalized_polarity="passive"),
         PartyRole(
             key="indiciado",
+            normalized_role="party",
+            normalized_polarity="passive"),
+        PartyRole(
+            key="sentenciado",
             normalized_role="party",
             normalized_polarity="passive"),
         PartyRole(

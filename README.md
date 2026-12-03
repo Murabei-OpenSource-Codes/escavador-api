@@ -49,7 +49,8 @@ downstream storage or ETL orchestration beyond this library.
   most `ESCAVADOR_API__MAX_PAGES` further pages (default 200)
 - **Process transforms**: `TransformProcessData` turns API process
   JSON into `process`, `process_by_court`, and `involved` DataFrames
-  (court UF, role normalization, per-CNJ deduplication)
+  (court UF, role normalization, per-CNJ deduplication). Bad fonte
+  dates become `INVALID_DATETIME_SENTINEL` (`1900-01-01`)
 - **Movement transforms**: `TransformUpdateData` maps movement
   `tipo` to `update` or `publication` and can attach `file_path`
 
@@ -150,6 +151,13 @@ first-court polarity columns.
 `third_party`, `auxiliary`, `fiscal`, `representative`, `unknown`,
 or `other`. `normalized_polarity` is `active`, `passive`, `neutral`,
 or `other`. A source type with no mapping becomes `other` / `other`.
+The default map includes passive-party slugs such as `alienante`,
+`noticiado`, and `sentenciado`.
+
+Fonte check and movement dates on `process` and `process_by_court` use
+`TransformProcessData.INVALID_DATETIME_SENTINEL` (`1900-01-01`) when
+the API sends a missing, unparseable, or out-of-range timestamp. A
+loguru warning records the raw value.
 
 `escavador_api.singletons.transform_process_party_role` applies the
 default map inside `process`. `set_custom_mapping` replaces
