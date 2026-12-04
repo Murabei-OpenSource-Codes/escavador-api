@@ -271,6 +271,10 @@ class TransformPartyRole:
             normalized_role="party",
             normalized_polarity="active"),
         PartyRole(
+            key="confinante",
+            normalized_role="party",
+            normalized_polarity="active"),
+        PartyRole(
             key="alienante",
             normalized_role="party",
             normalized_polarity="active"),
