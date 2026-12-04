@@ -66,6 +66,11 @@ class TransformPartyRole:
             key="remetente",
             normalized_role="court",
             normalized_polarity="neutral"),
+        PartyRole(
+            key="juizo_informante",
+            normalized_role="court",
+            normalized_polarity="neutral"),
+
         # ----------------------------------------------------
         # Lawyers & Prosecutors
         # ----------------------------------------------------
@@ -97,6 +102,7 @@ class TransformPartyRole:
             key="procurador_de_justica",
             normalized_role="lawyer",
             normalized_polarity="neutral"),
+
         # ----------------------------------------------------
         # Active Parties (Claimants, Prosecutors, Appellants, Beneficiaries)
         # ----------------------------------------------------
@@ -268,10 +274,26 @@ class TransformPartyRole:
             key="alienante",
             normalized_role="party",
             normalized_polarity="active"),
+        PartyRole(
+            key="arrolante",
+            normalized_role="party",
+            normalized_polarity="active"),
+        PartyRole(
+            key="titular_do_dominio",
+            normalized_role="party",
+            normalized_polarity="active"),
+        PartyRole(
+            key="reconvindo",
+            normalized_role="party",
+            normalized_polarity="active"),
 
         # ----------------------------------------------------
         # Passive Parties (Defendants, Respondents, Targets)
         # ----------------------------------------------------
+        PartyRole(
+            key="chamado_ao_processo",
+            normalized_role="party",
+            normalized_polarity="passive"),
         PartyRole(
             key="reu",
             normalized_role="party",
@@ -460,6 +482,7 @@ class TransformPartyRole:
             key="corrigido",
             normalized_role="party",
             normalized_polarity="passive"),
+
         # ----------------------------------------------------
         # Neutral / Auxiliary / Third Parties
         # ----------------------------------------------------
@@ -544,9 +567,14 @@ class TransformPartyRole:
             normalized_role="party",
             normalized_polarity="neutral"),
         PartyRole(
+            key="conjuge_companheiro",
+            normalized_role="unknown",
+            normalized_polarity="neutral"),
+        PartyRole(
             key="outro",
             normalized_role="unknown",
             normalized_polarity="neutral"),
+
         # ----------------------------------------------------
         # Cross Appeals (Dual Role -> Mapped to Neutral)
         # ----------------------------------------------------
