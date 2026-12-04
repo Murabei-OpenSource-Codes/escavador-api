@@ -6,6 +6,14 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
+## [0.1.28] - 2026-12-04
+
+### Changed
+- `TransformPartyRole.ROLE_MAPPING_DEFAULT` — ``juizo_informante`` maps to
+  ``court`` / ``neutral``; ``arrolante``, ``titular_do_dominio``, and
+  ``reconvindo`` to active ``party``; ``chamado_ao_processo`` to passive
+  ``party``; ``conjuge_companheiro`` to ``unknown`` / ``neutral``
+
 ## [0.1.27] - 2026-12-03
 
 ### Changed
