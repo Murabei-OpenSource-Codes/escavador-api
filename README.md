@@ -151,8 +151,11 @@ first-court polarity columns.
 `third_party`, `auxiliary`, `fiscal`, `representative`, `unknown`,
 or `other`. `normalized_polarity` is `active`, `passive`, `neutral`,
 or `other`. A source type with no mapping becomes `other` / `other`.
-The default map includes passive-party slugs such as `alienante`,
-`noticiado`, and `sentenciado`.
+`ROLE_MAPPING_DEFAULT` also maps slugs such as `arrolante`,
+`titular_do_dominio`, `juizo_informante`, `chamado_ao_processo`,
+`conjuge_companheiro`, and `reconvindo`, plus passive-party types
+such as `noticiado` and `sentenciado`. See
+`TransformPartyRole.ROLE_MAPPING_DEFAULT` for the full list.
 
 Fonte check and movement dates on `process` and `process_by_court` use
 `TransformProcessData.INVALID_DATETIME_SENTINEL` (`1900-01-01`) when
