@@ -6,6 +6,15 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
+## [Unreleased]
+
+### Fixed
+- `TransformProcessData.extract_capa_info` — ``class_name`` falls back to
+  ``capa.classe`` when ``classe_normalizada.nome`` is empty. The lookup by
+  CNJ number does not return ``classe_normalizada``, so the class was
+  replaced by ``Sem informação``. ``class_code`` and ``class_name_full``
+  still come only from ``classe_normalizada``
+
 ## [0.1.28] - 2026-12-04
 
 ### Changed
