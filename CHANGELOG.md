@@ -6,7 +6,7 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
-## [Unreleased]
+## [0.1.30] - 2026-12-14
 
 ### Fixed
 - `TransformProcessData.extract_capa_info` — ``class_name`` falls back to
