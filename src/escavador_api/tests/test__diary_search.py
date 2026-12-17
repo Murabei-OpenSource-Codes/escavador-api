@@ -7,6 +7,9 @@ from escavador_api.data import EscavadorAPI
 ESCAVADOR_AUTH_TOKEN = os.getenv("ESCAVADOR_AUTH_TOKEN")
 """Escavador API authentication token."""
 
+QUERY = '"roubo de carga"'
+"""Narrow diary term. A single common word returns an empty page."""
+
 
 class TestDiarySearchAPI(unittest.TestCase):
     """One real busca page and one real diary page."""
@@ -18,7 +21,7 @@ class TestDiarySearchAPI(unittest.TestCase):
     def test_search_official_diaries(self):
         """A diary search page returns items, links, and paginator."""
         result = self.escavador_api.search_official_diaries(
-            query='"processo"', page=1, limit=1, sort="d")
+            query=QUERY, page=1, limit=1, sort="d")
         self.assertIn("items", result)
         self.assertIn("links", result)
         self.assertIn("paginator", result)
@@ -27,7 +30,7 @@ class TestDiarySearchAPI(unittest.TestCase):
     def test_get_official_diary_page(self):
         """The first diary hit opens one diary page with movements."""
         search = self.escavador_api.search_official_diaries(
-            query='"processo"', page=1, limit=1, sort="d")
+            query=QUERY, page=1, limit=1, sort="d")
         self.assertGreater(len(search["items"]), 0)
         hit = search["items"][0]
         diary_id = hit.get("diario_id") or hit.get("id")
