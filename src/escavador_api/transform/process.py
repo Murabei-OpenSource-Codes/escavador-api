@@ -318,6 +318,10 @@ class TransformProcessData:
         Returns:
             dict:
                 Root class, normalized class, and main subject.
+                ``class_name`` uses ``classe_normalizada.nome`` and
+                falls back to ``capa.classe`` when that name is empty.
+                Class code and full path come only from
+                ``classe_normalizada``.
         """
         capa_info = source_data.get('capa') or {}
 
@@ -331,6 +335,9 @@ class TransformProcessData:
         process_class_code = process_class.get('codigo_cnj')
         process_class_name = process_class.get('nome')
         process_class_name_full = process_class.get('path_completo')
+
+        if not process_class_name:
+            process_class_name = capa_info.get('classe') or None
 
         # Extract subject
         process_subject = capa_info.get('assunto_principal_normalizado') or {}

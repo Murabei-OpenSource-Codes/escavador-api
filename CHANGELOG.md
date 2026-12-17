@@ -6,7 +6,7 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
-## [0.1.29] - 2026-12-10
+## [0.1.31] - 2026-12-17
 
 ### Added
 - `EscavadorAPI.search_official_diaries` — one `GET v1/busca` page
@@ -20,6 +20,14 @@ Entries start at `0.1.10`. Older tags remain in git only.
   `links.next` is empty
 - `get_results_monitoring_new_process` accepts `max_pages`. `None`
   reads every page
+## [0.1.30] - 2026-12-14
+
+### Fixed
+- `TransformProcessData.extract_capa_info` — ``class_name`` falls back to
+  ``capa.classe`` when ``classe_normalizada.nome`` is empty. The lookup by
+  CNJ number does not return ``classe_normalizada``, so the class was
+  replaced by ``Sem informação``. ``class_code`` and ``class_name_full``
+  still come only from ``classe_normalizada``
 
 ## [0.1.28] - 2026-12-04
 
