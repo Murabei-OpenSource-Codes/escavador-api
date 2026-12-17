@@ -11,7 +11,7 @@ from typing import Any, Iterator
 from escavador_api.exceptions import (
     EscavadorAPIProblemAPIException, EscavadorAPIAuthenticationError,
     EscavadorAPIErrorTreatment)
-from escavador_api.config import MAX_PAGES, PROXY_URL, REQUEST_TIMEOUT
+from escavador_api.config import PROXY_URL, REQUEST_TIMEOUT
 
 
 RETRY_ERRORS = (requests.ConnectionError, requests.Timeout)
@@ -433,25 +433,31 @@ class FetchBaseMixin:
                 raise
             self._error_treatment(response=response)
 
-    def fetch_paginated(self, url: str, params: dict | None = None
-                        ) -> Iterator[dict]:
+    def fetch_paginated(self, url: str, params: dict | None = None,
+                        max_pages: int | None = None) -> Iterator[dict]:
         """Fetch data from the API.
 
-        The first page is always requested. Further pages stop at
-        ``MAX_PAGES`` (``ESCAVADOR_API__MAX_PAGES``). Reaching the cap
-        logs a warning and returns the items already fetched.
+        Follows ``links.next`` until it is empty. ``max_pages`` is an
+        optional cap on how many responses are read. ``None`` does not
+        send a cap and reads until the API has no next page. A
+        negative value is rejected.
 
         Args:
             url (str):
                 Initial request URL.
             params (dict, optional):
                 Query parameters for the first request.
+            max_pages (int, optional):
+                Maximum responses to read. ``None`` means no cap.
+                Defaults to ``None``.
 
         Yields:
             dict:
                 Individual items returned by the API.
 
         Raises:
+            ValueError:
+                If ``max_pages`` is negative.
             EscavadorAPIAuthenticationError:
                 HTTP 401.
             EscavadorAPIInsufficientCreditsException:
@@ -467,21 +473,26 @@ class FetchBaseMixin:
             EscavadorAPIUnmappedErrorException:
                 When no class lists the status or ``code``.
         """
+        if max_pages is not None and max_pages < 0:
+            raise ValueError(
+                "max_pages must be None or a non-negative integer. "
+                "Got {max_pages}.".format(max_pages=max_pages))
+
         pages_fetched = 0
         while url is not None:
             data = self.get(url=url, params=params)
             for item in data.get("items", []):
                 yield item
 
-            # The pagination of the query does not need the parameters
-            # they are send at the first request
+            pages_fetched = pages_fetched + 1
+            # Later pages already carry the query in links.next.
             params = None
             next_url = data.get("links", {}).get("next")
             if next_url is None:
                 break
-            if MAX_PAGES <= pages_fetched:
+            if max_pages is not None and pages_fetched >= max_pages:
                 reason = "Page cap of {max_pages} was reached.".format(
-                    max_pages=MAX_PAGES)
+                    max_pages=max_pages)
                 logger.warning(
                     "Pagination stopped. reason={reason} "
                     "next_url={next_url} pages_fetched={pages_fetched}",
@@ -489,7 +500,6 @@ class FetchBaseMixin:
                     pages_fetched=pages_fetched)
                 break
 
-            pages_fetched = pages_fetched + 1
             logger.debug(
                 "- Paginating results url[{url}]",
                 url=next_url)
