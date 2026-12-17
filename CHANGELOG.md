@@ -6,6 +6,21 @@ The format is based on Keep a Changelog. The version is the package
 tag produced by `build.sh` (beta tags on branches other than `main`).
 Entries start at `0.1.10`. Older tags remain in git only.
 
+## [0.1.29] - 2026-12-10
+
+### Added
+- `EscavadorAPI.search_official_diaries` — one `GET v1/busca` page
+  with `qo=d`. Does not follow `links.next`
+- `EscavadorAPI.get_official_diary_page` — one
+  `GET v1/diarios/{id}` page
+
+### Changed
+- `fetch_paginated` accepts `max_pages`. `None` keeps
+  `ESCAVADOR_API__MAX_PAGES`. A negative value reads until
+  `links.next` is empty
+- `get_results_monitoring_new_process` accepts `max_pages`. `None`
+  reads every page
+
 ## [0.1.28] - 2026-12-04
 
 ### Changed

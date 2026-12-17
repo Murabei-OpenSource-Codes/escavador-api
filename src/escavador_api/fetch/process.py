@@ -379,13 +379,17 @@ class FetchProcessMixin(FetchBaseMixin):
             .format(monitoring_id=monitoring_id)
         return self.delete(url=url)
 
-    def get_results_monitoring_new_process(self, monitoring_id: int
+    def get_results_monitoring_new_process(self, monitoring_id: int,
+                                           max_pages: int | None = None
                                            ) -> list[dict]:
         """Retrieve the results of a new process monitoring.
 
         Args:
             monitoring_id (int):
                 New process monitoring ID.
+            max_pages (int, optional):
+                Maximum result pages to read. ``None`` follows
+                ``links.next`` until it ends. Defaults to ``None``.
 
         Returns:
             list[dict]:
@@ -410,7 +414,7 @@ class FetchProcessMixin(FetchBaseMixin):
         """
         url = "v2/monitoramentos/novos-processos/{monitoring_id}/resultados"\
             .format(monitoring_id=monitoring_id)
-        return list(self.fetch_paginated(url=url))
+        return list(self.fetch_paginated(url=url, max_pages=max_pages))
 
     def edit_monitoring_new_process(self, monitoring_id: int,
                                     keyword_variations: list[str] | None = None,
