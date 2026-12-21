@@ -47,4 +47,4 @@ PROXY_URL: str | None = os.environ.get(
 
 MAX_PAGES: int = _positive_int(
     "ESCAVADOR_API__MAX_PAGES", 200)
-"""Max extra pages fetched after the first response."""
+"""Optional page cap a caller may pass. Fetch methods do not apply it."""

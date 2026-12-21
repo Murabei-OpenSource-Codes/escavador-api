@@ -1,12 +1,13 @@
 """Escavador API."""
 from escavador_api.fetch import (
     FetchGeneralMixin, FetchProcessMixin, FetchRelatedProcessMixin,
-    FetchUpdatesAndDocumentsMixin, FetchOnDemandMixin)
+    FetchUpdatesAndDocumentsMixin, FetchOnDemandMixin,
+    FetchDiarySearchMixin)
 
 
 class EscavadorAPI(FetchGeneralMixin, FetchProcessMixin,
                    FetchRelatedProcessMixin, FetchUpdatesAndDocumentsMixin,
-                   FetchOnDemandMixin):
+                   FetchOnDemandMixin, FetchDiarySearchMixin):
     """Main class to interact with Escavador endpoints."""
 
     def __init__(self, escavador_auth_token: str):
